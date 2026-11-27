@@ -5,8 +5,9 @@
     <title>Счета</title>
 </head>
 <body>
-    <a href="{{url('account/create')}}">Добавить новый счет</a><br><br>
     <h2>Список всех счетов:</h2>
+    <a href="{{url('account/create')}}">Добавить новый счет</a><br><br>
+
     <table border="1">
         <tr>
             <td>id счета</td>
@@ -20,11 +21,15 @@
                 <td>{{$account->user ? $account->user->name : 'Нет владельца'}}</td>
                 <td>{{$account->currency}}</td>
                 <td>
-                    <a href="{{url('account/destroy/'.$account->id)}}">Удалить</a> |
+                    <a href="{{url('account/destroy/'.$account->id)}}">Удалить</a>
                     <a href="{{url('account/edit/'.$account->id)}}">Редактировать</a>
                 </td>
             </tr>
         @endforeach
     </table>
+
+    <br>
+    {{ $accounts->links() }}
+    <br>
 </body>
 </html>

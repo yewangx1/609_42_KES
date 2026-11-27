@@ -8,10 +8,11 @@ use Illuminate\Http\Request;
 
 class AccountController extends Controller
 {
-    public function index()
+        public function index(Request $request)
     {
+        $perpage = $request->perpage ?? 2; 
         return view('accounts', [
-            'accounts' => Account::all()
+            'accounts' => Account::paginate($perpage)->withQueryString()
         ]);
     }
 

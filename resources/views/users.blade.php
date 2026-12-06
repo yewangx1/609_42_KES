@@ -1,22 +1,23 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Клиенты</title>
-</head>
-<body>
-    <h2>Список клиентов:</h2>
-    <table border="1">
-        <tr>
-            <td>id</td>
-            <td>ФИО</td>
-        </tr>
-        @foreach ($users as $user)
+@extends('layout')
+
+@section('content')
+    <h2>Список клиентов</h2>
+    <table class="table table-bordered table-striped mt-3">
+        <thead class="table-dark">
             <tr>
-                <td>{{$user->id}}</td>
-                <td><a href="/user/{{$user->id}}">{{$user->name}}</a></td>
+                <th>ID</th>
+                <th>ФИО</th>
+                <th>Email</th>
             </tr>
-        @endforeach
+        </thead>
+        <tbody>
+            @foreach($users as $user)
+                <tr>
+                    <td>{{$user->id}}</td>
+                    <td><a href="/user/{{$user->id}}">{{$user->name}}</a></td>
+                    <td>{{$user->email}}</td>
+                </tr>
+            @endforeach
+        </tbody>
     </table>
-</body>
-</html>
+@endsection

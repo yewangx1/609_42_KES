@@ -1,4 +1,18 @@
 @if ($paginator->hasPages())
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex align-items-center">
+            <span class="me-2 text-muted">Элементов на странице:</span>
+            <form method="get" action="{{ url()->current() }}">
+                <select name="perpage" onchange="this.form.submit()" class="form-select form-select-sm" style="width: auto;">
+                    <option value="2" @if($paginator->perPage() == 2) selected @endif>2</option>
+                    <option value="3" @if($paginator->perPage() == 3) selected @endif>3</option>
+                    <option value="5" @if($paginator->perPage() == 5) selected @endif>5</option>
+                    <option value="10" @if($paginator->perPage() == 10) selected @endif>10</option>
+                </select>
+            </form>
+        </div>
+    </div>
+
     <nav class="d-flex justify-items-center justify-content-between">
         <div class="d-flex justify-content-between flex-fill d-sm-none">
             <ul class="pagination">

@@ -1,25 +1,26 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Клиент</title>
-</head>
-<body>
-    <h2>{{$user ? "Клиент: ".$user->name : 'Клиент не найден'}}</h2>
+@extends('layout')
+
+@section('content')
+    <h2>Клиент: {{$user ? $user->name : 'Не найден'}}</h2>
+    
     @if($user)
-        <h3>Счета клиента:</h3>
-        <table border="1">
-            <tr>
-                <td>id счета</td>
-                <td>Валюта</td>
-            </tr>
-            @foreach ($user->accounts as $account)
+        <h4 class="mt-4">Счета клиента:</h4>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
                 <tr>
-                    <td><a href="/account/{{$account->id}}">{{$account->id}}</a></td>
-                    <td>{{$account->currency}}</td>
+                    <th>ID счета</th>
+                    <th>Валюта</th>
                 </tr>
-            @endforeach
+            </thead>
+            <tbody>
+                @foreach ($user->accounts as $account)
+                    <tr>
+                        <td><a href="/account/{{$account->id}}">{{$account->id}}</a></td>
+                        <td>{{$account->currency}}</td>
+                    </tr>
+                @endforeach
+            </tbody>
         </table>
+        <a href="{{ url('users') }}" class="btn btn-secondary mt-3">Назад к списку</a>
     @endif
-</body>
-</html>
+@endsection

@@ -19,8 +19,9 @@ class AccountController extends Controller
 
     public function create()
     {
+        $users = \Illuminate\Support\Facades\Auth::user()->is_admin ? User::all() : [\Illuminate\Support\Facades\Auth::user()];
         return view('account_create', [
-            'users' => User::all()
+            'users' => $users
         ]);
     }
 
@@ -75,6 +76,6 @@ class AccountController extends Controller
         }
 
         Account::destroy($id);
-        return redirect('/accounts');
+        return redirect('/accounts')->withErrors(['success' => 'Счет успешно удален!']);
     }
 }

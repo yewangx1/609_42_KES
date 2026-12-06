@@ -33,3 +33,4 @@ Route::get('/account/edit/{id}', [AccountController::class, 'edit'])->middleware
 Route::post('/account/update/{id}', [AccountController::class, 'update'])->middleware('auth');
 Route::get('/account/destroy/{id}', [AccountController::class, 'destroy'])->middleware('auth');
 Route::get('/account/{id}', [AccountController::class, 'show'])->middleware('auth');
+Route::get('/my-card', [CardController::class, 'myCard'])->middleware('auth');

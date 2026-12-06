@@ -1,35 +1,32 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Счета</title>
-</head>
-<body>
-    <h2>Список всех счетов:</h2>
-    <a href="{{url('account/create')}}">Добавить новый счет</a><br><br>
+@extends('layout')
 
-    <table border="1">
+@section('content')
+<h2>Список всех счетов</h2>
+<a href="{{ url('account/create') }}" class="btn btn-success mb-3">Добавить новый счет</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
         <tr>
-            <td>id счета</td>
-            <td>Владелец</td>
-            <td>Валюта</td>
-            <td>Действия</td>
+            <th>ID</th>
+            <th>Владелец</th>
+            <th>Валюта</th>
+            <th>Действия</th>
         </tr>
+    </thead>
+    <tbody>
         @foreach ($accounts as $account)
             <tr>
                 <td><a href="/account/{{$account->id}}">{{$account->id}}</a></td>
                 <td>{{$account->user ? $account->user->name : 'Нет владельца'}}</td>
                 <td>{{$account->currency}}</td>
                 <td>
-                    <a href="{{url('account/destroy/'.$account->id)}}">Удалить</a>
-                    <a href="{{url('account/edit/'.$account->id)}}">Редактировать</a>
+                    <a href="{{url('account/edit/'.$account->id)}}" class="btn btn-sm btn-warning"><i class="fa fa-pencil"></i></a>
+                    <a href="{{url('account/destroy/'.$account->id)}}" class="btn btn-sm btn-danger"><i class="fa fa-trash"></i></a>
                 </td>
             </tr>
         @endforeach
-    </table>
+    </tbody>
+</table>
 
-    <br>
-    {{ $accounts->links() }}
-    <br>
-</body>
-</html>
+{{ $accounts->links('pagination::bootstrap-5') }}
+@endsection

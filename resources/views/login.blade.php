@@ -1,35 +1,16 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Вход в систему</title>
-    <style> .is-invalid { color: red; } </style>
-</head>
-<body>
-    @if($user)
-        <h2>Здравствуйте, {{ $user->name }}</h2>
-        <a href="{{url('logout')}}">Выйти из системы</a>
-    @else
-        <h2>Вход в систему</h2>
-        <form method="post" action="{{url('auth')}}">
-            @csrf
-            <label>E-mail</label>
-            <input type="text" name="email" value="{{ old('email') }}"/>
-            @error('email')
-                <div class="is-invalid">{{ $message }}</div>
-            @enderror
-            <br><br>
-            <label>Пароль</label>
-            <input type="password" name="password"/>
-            @error('password')
-                <div class="is-invalid">{{ $message }}</div>
-            @enderror
-            <br><br>
-            <input type="submit" value="Отправить">
-        </form>
-        @error('error')
-            <div class="is-invalid">{{ $message }}</div>
-        @enderror
-    @endif
-</body>
-</html>
+@extends('layout')
+
+@section('content')
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center mt-5">
+            @if(Auth::user())
+                <h2 class="display-5">Здравствуйте, {{ Auth::user()->name }}</h2>
+                <p class="lead">Вы вошли в систему как {{ Auth::user()->is_admin ? 'Администратор' : 'Пользователь' }}</p>
+                <a href="{{ url('accounts') }}" class="btn btn-primary btn-lg mt-3">Перейти к счетам</a>
+            @else
+                <h2 class="display-5">Добро пожаловать в банк</h2>
+                <p class="lead">Пожалуйста, авторизуйтесь в меню сверху, чтобы просматривать счета.</p>
+            @endif
+        </div>
+    </div>
+@endsection

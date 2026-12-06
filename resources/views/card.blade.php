@@ -1,24 +1,29 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Карта</title>
-</head>
-<body>
-    <h2>{{$card ? "Карта № ".$card->card_number : 'Карта не найдена'}}</h2>
+@extends('layout')
+
+@section('content')
+    <h2>Карта № {{$card ? $card->card_number : 'Не найдена'}}</h2>
+    
     @if($card)
-        <h3>Тип карты: {{$card->card_type}}</h3>
-        <h3>Привязанные счета:</h3>
-        <table border="1">
-            <tr><td>id счета</td><td>Валюта</td><td>Владелец</td></tr>
-            @foreach ($card->accounts as $account)
+        <h4 class="mt-4">Тип карты: <span class="badge bg-primary">{{$card->card_type}}</span></h4>
+        
+        <h4 class="mt-4">Привязанные счета:</h4>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
                 <tr>
-                    <td><a href="/account/{{$account->id}}">{{$account->id}}</a></td>
-                    <td>{{$account->currency}}</td>
-                    <td>{{$account->user ? $account->user->name : 'Не указан'}}</td>
+                    <th>ID счета</th>
+                    <th>Валюта</th>
+                    <th>Владелец</th>
                 </tr>
-            @endforeach
+            </thead>
+            <tbody>
+                @foreach ($card->accounts as $account)
+                    <tr>
+                        <td><a href="/account/{{$account->id}}">{{$account->id}}</a></td>
+                        <td>{{$account->currency}}</td>
+                        <td>{{$account->user ? $account->user->name : 'Не указан'}}</td>
+                    </tr>
+                @endforeach
+            </tbody>
         </table>
     @endif
-</body>
-</html>
+@endsection

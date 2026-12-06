@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Account;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class AccountController extends Controller
 {
-        public function index(Request $request)
+    public function index(Request $request)
     {
         $perpage = $request->perpage ?? 2; 
         return view('accounts', [
@@ -44,6 +45,10 @@ class AccountController extends Controller
 
     public function edit(string $id)
     {
+        if (!Gate::allows('edit-account')) {
+            return redirect('/error')->with('message', 'У вас нет прав на редактирование счета!');
+        }
+
         return view('account_edit', [
             'account' => Account::where('id', $id)->first(),
             'users' => User::all()
@@ -65,6 +70,10 @@ class AccountController extends Controller
 
     public function destroy(string $id)
     {
+        if (!Gate::allows('destroy-account')) {
+            return redirect('/error')->with('message', 'У вас нет прав на удаление счета!');
+        }
+
         Account::destroy($id);
         return redirect('/accounts');
     }
